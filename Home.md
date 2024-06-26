@@ -649,19 +649,92 @@ Gnd to Pin 6: 3.3V
 Mixing Console RJ-45
 Gnd to Orange: 0V
 Gnd to Orange-White: 0V
-Gnd to Blue: not measured yet
-Gnd to Blue-White: 
-Gnd to Green: 
-Gnd to Green-White: 
-Gnd to Brown: 
-Gnd to Brown-White: 
+Gnd to Blue: 3.30V
+Gnd to Blue-White: 3.26V
+Gnd to Green: 3.26V
+Gnd to Green-White: 3.30V 
+Gnd to Brown: 11.84V
+Gnd to Brown-White: 11.84V
 ```
 
 
-## What's next
+## Analyzing the signals using a Logic Analyzer and PipeView:
+A simple but totally sufficient USB Logic Analyzer with 8 channels can be found on ebay and aliexpres for less than 5 bucks.  
+And you also need to get two RJ-45 breakout boards or a proper PCB for the purpose of exposing the cat5 wires while the cat5 cable is connected to both the base unit and the breakaway mixer. (Or remove the shielding and isolation of a cat5 cable that you are willing to sacrifice.)
 
-Analyzing the signals using a Logic Analyzer:
+Since Orange and Orange-White are effectively Gnd and Brown as well as Brown-White are clearly carrying a supply voltage rather than data, I only connected Green, Blue, Green-White and Blue-White to the Logic Analyzer. 
+
+As you can see from the screenshot, only Channel 0 (my green wire) and Channel 1 (my blue wire) are showing any data. Channel 3+4 (Green-White and Blue-white) always stay high.
+So we are left with two data lanes. This means we can rule out a sh*t ton of possible protocols. The most likely ones left are I²C and UART. But clearly there is no clock signal, so this leaves only UART. Now let's look at the length of the shortest low we can find and see if we can match it to a common baud rate... 115200 matches perfectly. 
+
 ![image](https://github.com/T-vK/MackieShowboxReverseEngineering/assets/11368523/8d68e145-97ff-494c-8cd8-16dd9ab85e08)
 
-But I only just started and don't know what protocol this is etc yet.
+## Analyzing the UART data
+If you looked closely, you have already noticed that every packet starts with bytes 0xBE 0xEF and every packet ends with 0xEF 0xBE.
 
+Let's ditch the logic analyzer and move to USB TTL adapters (> 5 bucks on ebay and aliexpress). Make sure it supports 3.3v and is configured accordingly if necessary. You will need two of them.
+
+Now let's write a simple python script to identify the packets and log them to a console. For now let's only use one serial adapter and log the green wire:
+
+``` python
+import serial
+
+# Define the markers
+START_MARKER = bytes([0xBE, 0xEF])
+END_MARKER = bytes([0xEF, 0xBE])
+
+# Open serial port
+ser = serial.Serial('/dev/ttyUSB0', baudrate=115200)
+
+# Buffer to store received bytes
+buffer = bytearray()
+
+while True:
+    # Read one byte from serial port
+    byte = ser.read()
+    
+    # Append byte to buffer
+    buffer.append(byte[0])
+    
+    # Check if buffer contains start and end markers
+    if buffer[-len(END_MARKER):] == END_MARKER:
+        start_idx = buffer.find(START_MARKER)
+        if start_idx != -1:
+            # Extract the packet (excluding markers)
+            packet = buffer[start_idx+len(START_MARKER):-len(END_MARKER)]
+            
+            # Print packet in hexadecimal format
+            print('Packet:', packet.hex())
+            
+            # Remove processed bytes from buffer
+            del buffer[:start_idx+len(START_MARKER)+len(packet)+len(END_MARKER)]
+
+# Close serial port
+ser.close()
+```
+
+Here is a some of my output:
+
+```
+Packet: 010100ff
+Packet: 00ff00
+Packet: 010100ff
+Packet: 010100ff
+Packet: 0503005900000001
+Packet: 00ff00
+Packet: 00ff00
+Packet: 010100ff
+Packet: 0503005900000000
+Packet: 00ff00
+Packet: 00ff00
+```
+
+
+`0503005900000001` is always sent when I mute the showbox using the mute button.  
+And `0503005900000000` is always sent when I unmute the showbox the the same button.
+
+So we already managed to successfully hack into the system and read the mute state.  
+Now there are two things left to do: 
+
+1. Figure out what all the other packets do that are contently sent even when you don't do anything at all.  
+2. Figure out which button/command corresponds to which data packet.
