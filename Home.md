@@ -634,4 +634,34 @@ D+ to ---
 D- to ---
 ```
 
+### Voltages
+
+#### Mixing Console (Measured while connected via RJ-45)
+```
+Mixing Console Pins:
+Gnd to Pin 1: 11.4V
+Gnd to Pin 2: 3.27V
+Gnd to Pin 3: 3.27
+Gnd to Pin 4: 0V
+Gnd to Pin 5: 3.3V
+Gnd to Pin 6: 3.3V
+
+Mixing Console RJ-45
+Gnd to Orange: 0V
+Gnd to Orange-White: 0V
+Gnd to Blue: not measured yet
+Gnd to Blue-White: 
+Gnd to Green: 
+Gnd to Green-White: 
+Gnd to Brown: 
+Gnd to Brown-White: 
+```
+
+
+## What's next
+
+Analyzing the signals using a Logic Analyzer:
+![image](https://github.com/T-vK/MackieShowboxReverseEngineering/assets/11368523/8d68e145-97ff-494c-8cd8-16dd9ab85e08)
+
+But I only just started and don't know what protocol this is etc yet.
 
