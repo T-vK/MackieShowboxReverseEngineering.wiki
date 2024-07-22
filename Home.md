@@ -749,7 +749,10 @@ I've also written a proof of concept for a preset switcher, allowing you to assi
 
 And I'm currently writing a proof of concept for a booster pedal which tells the Showbox to raise the volume of your guitar when you press it (for solos etc. Could also set the fx to distortion).
 
-# Other things we could write/do now
+# The future
+There is immense potential in making the Mackie Showbox (which in itself is already completely unmatched) even more powerful. 
+
+Things we could write/do now:
 
 - Get more granular control over volume/gain/compressor/eq etc
 - Unlimited amounts of presets (E.g. one preset per song) stored on the ESP32 instead of the Showbox
