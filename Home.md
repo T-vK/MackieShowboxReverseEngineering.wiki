@@ -763,6 +763,9 @@ And I'm currently writing a proof of concept for a booster pedal which tells the
 - Turn the breakaway mixer into a DAW Controller
 - Control the Showbox using a DAW controller
 - We could also utilize the ESP32 to simultaniously act as a page turner for your tablet
+- Exposing the 12V lines to power devices would also be an option
+- Exposing more than 1 USB charging port would also work
+- Or how about adding another step down converter to allow directly powering your 9V devices from the Showbox?
 ...
 
 # Can we make it pretty?
