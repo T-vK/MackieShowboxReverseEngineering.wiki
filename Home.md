@@ -761,6 +761,7 @@ And I'm currently writing a proof of concept for a booster pedal which tells the
 - Control the Showbox from a web browser via Wifi or Ethernet
 - Read the battery percentage and show it on your phone
 - Turn the breakaway mixer into a DAW Controller
+- Control the Showbox using a DAW controller
 - We could also utilize the ESP32 to simultaniously act as a page turner for your tablet
 ...
 
