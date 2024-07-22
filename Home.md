@@ -738,3 +738,34 @@ Now there are two things left to do:
 
 1. Figure out what all the other packets do that are contently sent even when you don't do anything at all.  
 2. Figure out which button/command corresponds to which data packet.
+
+I'm 90% done with it now. All the important packets have been deciphered. I went ahead and created an ESP/Arduino library: https://github.com/T-vK/ShowboxInterceptor
+
+Now you can use your ESP32 to programmatically change settings, trigger action or read the state of anything you want. 
+
+I have already written a prrof of concept for controlling the looper using two buttons instead of just one. This way we get reduced latency and can have a separate stop button that doesn't need to be pressed twice to trigger a stop.
+
+I've also written a proof of concept for a preset switcher, allowing you to assign snapshots to footswitches.
+
+And I'm currently writing a proof of concept for a booster pedal which tells the Showbox to raise the volume of your guitar when you press it (for solos etc. Could also set the fx to distortion).
+
+# Other things we could write/do now:
+
+- Get more granular control over volume/gain/compressor/eq etc
+- Unlimited amounts of presets (E.g. one preset per song) stored on the ESP32 instead of the Showbox
+- Turn on/off the built-in tuner with a footswitch
+- Add support for Xsonic Airstep Smart Controller and similar devices
+- Add MIDI support (BLE MIDI, RTP-MIDI (MIDI over Wifi/Ethernet), USB MIDI, standard MIDI)
+- Add unlimited amounts of footswitches etc
+- Control the Showbox from a tablet via BLE MIDI app
+- Control the Showbox from a web browser via Wifi or Ethernet
+- Read the battery percentage and show it on your phone
+- Turn the breakaway mixer into a DAW Controller
+- We could also utilize the ESP32 to simultaniously act as a page turner for your tablet
+...
+
+# Can we make it pretty?
+For now my prototype looks like this:
+![image](https://github.com/user-attachments/assets/cf8d6147-c852-4768-bbd8-cdc0552f270a)
+
+Not particularly pretty and not really fit for such a minimalist product. I'm hoping to create a 3D model for a box that perfectly fits into the gap of the Showbox where the breakaway mixer usually goes. This way, the setup will look less cluttered when performing.
